@@ -264,6 +264,11 @@ object AgeUpdater : GroupUpdater() {
             }
         } catch (_: Exception) {}
         try {
+            RawUpdater.parseJSONConfig(text).takeIf { it.isNotEmpty() }?.let {
+                return it
+            }
+        } catch (_: Exception) {}
+        try {
             parseShareLinks(text.decodeBase64()).takeIf { it.isNotEmpty() }?.let {
                 return it
             }

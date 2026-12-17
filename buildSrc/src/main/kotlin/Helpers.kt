@@ -150,19 +150,27 @@ fun Project.setupAppCommon(projectName: String = "") {
         @Suppress("UnstableApiUsage")
         bundle.abi.enableSplit = false
         if (gradle.startParameter.taskNames.isNotEmpty() && gradle.startParameter.taskNames.any { it.lowercase().contains("assemble") }) {
+            val requestedAbis = (findProperty("abiFilters") as? String)
+                ?.split(",")
+                ?.map { it.trim() }
+                ?.filter { it.isNotEmpty() }
+                ?.takeIf { it.isNotEmpty() }
+                ?: listOf("x86", "x86_64", "armeabi-v7a", "arm64-v8a")
             splits.abi.apply {
                 isEnable = true
                 isUniversalApk = false
                 reset()
-                include("x86", "x86_64", "armeabi-v7a", "arm64-v8a")
+                include(*requestedAbis.toTypedArray())
             }
         }
     }
 }
 
 fun Project.setupApp() {
-    val pkgName = requireMetadata().getProperty("PACKAGE_NAME").trim()
-    val verName = requireMetadata().getProperty("VERSION_NAME").trim()
+    val pkgName = "eu.appwerf.exclave"
+    val baseVerName = requireMetadata().getProperty("VERSION_NAME").trim()
+    val forkRev = (findProperty("forkRevision") as? String)?.trim()?.takeIf { it.isNotEmpty() } ?: "1"
+    val verName = "$baseVerName-$forkRev"
     val verCode = requireMetadata().getProperty("VERSION_CODE").trim().toInt() * 5
     setupAppCommon()
     androidApp.apply {
