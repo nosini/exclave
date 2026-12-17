@@ -290,7 +290,7 @@ object RawUpdater : GroupUpdater() {
     }
 
     @Suppress("UNCHECKED_CAST")
-    private fun parseJSONConfig(text: String): List<AbstractBean> {
+    internal fun parseJSONConfig(text: String): List<AbstractBean> {
         val jsonElement = parseJson(stripJson(text, stripTrailingCommas = true))
         if (jsonElement.isJsonArray) {
             // https://github.com/XTLS/Xray-core/discussions/3765 WTF
