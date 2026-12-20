@@ -65,6 +65,8 @@ public abstract class StandardV2RayBean extends AbstractBean {
     public String echConfigList;
     public String echQueryName;
     public String serverNameToVerify;
+    public Boolean enableSessionResumption;
+    public String curvePreferences;
 
     public Boolean wsUseBrowserForwarder;
     public Boolean shUseBrowserForwarder;
@@ -150,6 +152,8 @@ public abstract class StandardV2RayBean extends AbstractBean {
         if (echConfigList == null) echConfigList = "";
         if (echQueryName == null) echQueryName = "";
         if (serverNameToVerify == null) serverNameToVerify = "";
+        if (enableSessionResumption == null) enableSessionResumption = false;
+        if (curvePreferences == null) curvePreferences = "";
 
         if (realityPublicKey == null) realityPublicKey = "";
         if (realityShortId == null) realityShortId = "";
@@ -179,7 +183,7 @@ public abstract class StandardV2RayBean extends AbstractBean {
 
     @Override
     public void serialize(ByteBufferOutput output) {
-        output.writeInt(42);
+        output.writeInt(43);
         super.serialize(output);
 
         output.writeString(uuid);
@@ -318,6 +322,8 @@ public abstract class StandardV2RayBean extends AbstractBean {
         output.writeBoolean(hy2ChromeParrot);
         output.writeString(echQueryName);
         output.writeBoolean(splithttpChromeParrot);
+        output.writeBoolean(enableSessionResumption);
+        output.writeString(curvePreferences);
     }
 
     @Override
@@ -605,6 +611,10 @@ public abstract class StandardV2RayBean extends AbstractBean {
         if (version >= 41) {
             splithttpChromeParrot = input.readBoolean();
         }
+        if (version >= 43) {
+            enableSessionResumption = input.readBoolean();
+            curvePreferences = input.readString();
+        }
     }
 
     @Override
@@ -670,6 +680,12 @@ public abstract class StandardV2RayBean extends AbstractBean {
         bean.singMuxPadding = singMuxPadding;
         bean.hy2ChromeParrot = hy2ChromeParrot;
         bean.splithttpChromeParrot = splithttpChromeParrot;
+        if ((bean.enableSessionResumption == null || !bean.enableSessionResumption) && enableSessionResumption) {
+            bean.enableSessionResumption = enableSessionResumption;
+        }
+        if ((bean.curvePreferences == null || bean.curvePreferences.isEmpty()) && !curvePreferences.isEmpty()) {
+            bean.curvePreferences = curvePreferences;
+        }
     }
 
     @Override

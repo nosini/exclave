@@ -414,6 +414,8 @@ object DataStore : OnPreferenceDataStoreChangeListener {
     var serverAnyTLSMinIdleSession by profileCacheStore.stringToInt(Key.SERVER_ANYTLS_MIN_IDLE_SESSION)
     var serverAnyTLSDisableReuse by profileCacheStore.boolean(Key.SERVER_ANYTLS_DISABLE_REUSE)
     var serverServerNameToVerify by profileCacheStore.string(Key.SERVER_SERVER_NAME_TO_VERIFY)
+    var serverEnableSessionResumption by profileCacheStore.boolean(Key.SERVER_ENABLE_SESSION_RESUMPTION)
+    var serverCurvePreferences by profileCacheStore.string(Key.SERVER_CURVE_PREFERENCES)
     var serverHysteria2OmitMaxDatagramFrameSize by profileCacheStore.boolean(Key.SERVER_HYSTERIA2_OMIT_MAX_DATAGRAM_FRAME_SIZE)
     var serverSSHSkipHostKeyVerification by profileCacheStore.boolean(Key.SERVER_SSH_SKIP_HOST_KEY_VERIFICATION)
     var serverSSHKeepaliveInterval by profileCacheStore.stringToIntIfExists(Key.SERVER_SSH_KEEPALIVE_INTERVAL)

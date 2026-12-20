@@ -243,6 +243,8 @@ object Key {
     const val SERVER_ANYTLS_MIN_IDLE_SESSION = "serverAnyTLSMinIdleSession"
     const val SERVER_ANYTLS_DISABLE_REUSE = "serverAnyTLSDisableReuse"
     const val SERVER_SERVER_NAME_TO_VERIFY = "serverServerNameToVerify"
+    const val SERVER_ENABLE_SESSION_RESUMPTION = "serverEnableSessionResumption"
+    const val SERVER_CURVE_PREFERENCES = "serverCurvePreferences"
     const val SERVER_HYSTERIA2_OMIT_MAX_DATAGRAM_FRAME_SIZE = "serverHysteria2OmitMaxDatagramFrameSize"
     const val SERVER_SSH_SKIP_HOST_KEY_VERIFICATION = "serverSSHSkipHostKeyVerification"
     const val SERVER_SSH_KEEPALIVE_INTERVAL = "serverSSHKeepaliveInterval"

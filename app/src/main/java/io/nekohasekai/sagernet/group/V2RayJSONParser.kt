@@ -167,6 +167,12 @@ fun parseV2RayOutbound(outbound: JsonObject): List<AbstractBean> {
                                 tlsSettings.getStringArray("serverNameToVerify")?.takeIf { it.isNotEmpty() }?.also {
                                     v2rayBean.serverNameToVerify = it.joinToString("\n")
                                 }
+                                tlsSettings.getBoolean("enableSessionResumption")?.also {
+                                    v2rayBean.enableSessionResumption = it
+                                }
+                                tlsSettings.getStringArray("curvePreferences")?.takeIf { it.isNotEmpty() }?.also {
+                                    v2rayBean.curvePreferences = it.joinToString("\n")
+                                }
                                 if (v2rayBean is VLESSBean || v2rayBean is TrojanBean || v2rayBean is VMessBean) {
                                     tlsSettings.getString("echDohServer")?.also {
                                         v2rayBean.echEnabled = true
@@ -1500,6 +1506,12 @@ fun parseV2RayOutbound(outbound: JsonObject): List<AbstractBean> {
                 }
                 tlsSettings.getStringArray("serverNameToVerify")?.takeIf { it.isNotEmpty() }?.also {
                     http3Bean.serverNameToVerify = it.joinToString("\n")
+                }
+                tlsSettings.getBoolean("enableSessionResumption")?.also {
+                    http3Bean.enableSessionResumption = it
+                }
+                tlsSettings.getStringArray("curvePreferences")?.takeIf { it.isNotEmpty() }?.also {
+                    http3Bean.curvePreferences = it.joinToString("\n")
                 }
                 /*tlsSettings.getObject("ech")?.also {
                     http3Bean.echEnabled = it.getBoolean("enabled")

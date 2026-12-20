@@ -52,6 +52,8 @@ class Http3SettingsActivity : ProfileSettingsActivity<Http3Bean>() {
         DataStore.serverMtlsCertificate = mtlsCertificate
         DataStore.serverMtlsCertificatePrivateKey = mtlsCertificatePrivateKey
         DataStore.serverServerNameToVerify = serverNameToVerify
+        DataStore.serverEnableSessionResumption = enableSessionResumption
+        DataStore.serverCurvePreferences = curvePreferences
         DataStore.serverHTTPConnectUDP = connectUDP
         DataStore.serverHTTPConnectUDPURITemplate = uriTemplate
     }
@@ -74,6 +76,8 @@ class Http3SettingsActivity : ProfileSettingsActivity<Http3Bean>() {
         mtlsCertificate = DataStore.serverMtlsCertificate
         mtlsCertificatePrivateKey = DataStore.serverMtlsCertificatePrivateKey
         serverNameToVerify = DataStore.serverServerNameToVerify
+        enableSessionResumption = DataStore.serverEnableSessionResumption
+        curvePreferences = DataStore.serverCurvePreferences
         connectUDP = DataStore.serverHTTPConnectUDP
         uriTemplate = DataStore.serverHTTPConnectUDPURITemplate
     }

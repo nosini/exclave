@@ -1136,6 +1136,8 @@ public class V2RayConfig {
         public Boolean allowInsecureIfPinnedPeerCertificate;
         public ECHObject ech;
         public List<String> serverNameToVerify;
+        public Boolean enableSessionResumption;
+        public List<String> curvePreferences;
 
         public static class CertificateObject {
 
