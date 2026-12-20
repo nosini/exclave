@@ -931,6 +931,12 @@ fun buildV2RayConfig(
                                                 if (bean.serverNameToVerify.isNotEmpty()) {
                                                     serverNameToVerify = bean.serverNameToVerify.listByLineOrComma()
                                                 }
+                                                if (bean.enableSessionResumption) {
+                                                    enableSessionResumption = true
+                                                }
+                                                if (bean.curvePreferences.isNotEmpty()) {
+                                                    curvePreferences = bean.curvePreferences.listByLineOrComma()
+                                                }
                                             }
                                         }
                                         "reality" -> {
@@ -1613,6 +1619,12 @@ fun buildV2RayConfig(
                                         }
                                         if (bean.serverNameToVerify.isNotEmpty()) {
                                             serverNameToVerify = bean.serverNameToVerify.listByLineOrComma()
+                                        }
+                                        if (bean.enableSessionResumption) {
+                                            enableSessionResumption = true
+                                        }
+                                        if (bean.curvePreferences.isNotEmpty()) {
+                                            curvePreferences = bean.curvePreferences.listByLineOrComma()
                                         }
                                     }
                                 }

@@ -1,7 +1,7 @@
 # Exclave (`eu.appwerf.exclave`)
 
 Personal fork of [ExclaveNetwork/Exclave](https://github.com/ExclaveNetwork/Exclave)
-with two changes:
+with the following changes:
 
 - **Application ID:** `eu.appwerf.exclave` (applied in
   `buildSrc/src/main/kotlin/Helpers.kt`, leaving `version.properties` untouched
@@ -12,6 +12,15 @@ with two changes:
   `RawUpdater.parseJSONConfig()`, allowing post-quantum `age`-encrypted V2Ray
   JSONv4 and sing-box JSON subscriptions (including HTTP/3 with `connectUDP`,
   inline CA `usage: "verify"`, and inline mTLS `usage: "encipherment"`).
+- **TLS session resumption, curve preferences, and HTTP/3 resilience:**
+  `library/core/go.mod` points `github.com/exclavenetwork/exclave-core/v5` at
+  `github.com/nosini/exclave-core/v5`, adding per-outbound TLS client session
+  resumption (`tlsSettings.enableSessionResumption`), per-profile key-exchange
+  preferences (`tlsSettings.curvePreferences`), and HTTP/3 outbound connection
+  resilience (wall-clock staleness redial, decoupled dial context, and
+  preserving the shared QUIC connection on single-stream errors). The V2Ray/VLESS
+  and HTTP/3 parsers, beans, config builder, and profile settings wire both
+  TLS fields through to the core.
 
 ## Signing setup (one-time, on the host)
 

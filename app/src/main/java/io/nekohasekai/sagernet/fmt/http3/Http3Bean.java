@@ -47,6 +47,8 @@ public class Http3Bean extends AbstractBean {
     public String mtlsCertificate;
     public String mtlsCertificatePrivateKey;
     public String serverNameToVerify;
+    public Boolean enableSessionResumption;
+    public String curvePreferences;
     public Boolean connectUDP;
     public String uriTemplate;
 
@@ -67,13 +69,15 @@ public class Http3Bean extends AbstractBean {
         if (mtlsCertificate == null) mtlsCertificate = "";
         if (mtlsCertificatePrivateKey == null) mtlsCertificatePrivateKey = "";
         if (serverNameToVerify == null) serverNameToVerify = "";
+        if (enableSessionResumption == null) enableSessionResumption = false;
+        if (curvePreferences == null) curvePreferences = "";
         if (connectUDP == null) connectUDP = false;
         if (uriTemplate == null) uriTemplate = "";
     }
 
     @Override
     public void serialize(ByteBufferOutput output) {
-        output.writeInt(7);
+        output.writeInt(8);
         super.serialize(output);
         output.writeString(username);
         output.writeString(password);
@@ -93,6 +97,8 @@ public class Http3Bean extends AbstractBean {
         output.writeString(echQueryName);
         output.writeBoolean(connectUDP);
         output.writeString(uriTemplate);
+        output.writeBoolean(enableSessionResumption);
+        output.writeString(curvePreferences);
     }
 
     @Override
@@ -136,6 +142,10 @@ public class Http3Bean extends AbstractBean {
             connectUDP = input.readBoolean();
             uriTemplate = input.readString();
         }
+        if (version >= 8) {
+            enableSessionResumption = input.readBoolean();
+            curvePreferences = input.readString();
+        }
     }
 
     @Override
@@ -164,6 +174,12 @@ public class Http3Bean extends AbstractBean {
         bean.echQueryName = echQueryName;
         bean.connectUDP = connectUDP;
         bean.uriTemplate = uriTemplate;
+        if ((bean.enableSessionResumption == null || !bean.enableSessionResumption) && enableSessionResumption) {
+            bean.enableSessionResumption = enableSessionResumption;
+        }
+        if ((bean.curvePreferences == null || bean.curvePreferences.isEmpty()) && !curvePreferences.isEmpty()) {
+            bean.curvePreferences = curvePreferences;
+        }
     }
 
     @NotNull

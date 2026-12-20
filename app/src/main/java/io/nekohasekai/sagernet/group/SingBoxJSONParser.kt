@@ -227,6 +227,9 @@ fun parseSingBoxOutbound(outbound: JsonObject): List<AbstractBean> {
                                     v2rayBean.pinnedPeerCertificateSha256 = it.toHexString()
                                     v2rayBean.allowInsecure = true
                                 }
+                                tls.getStringArray("curve_preferences")?.takeIf { it.isNotEmpty() }?.also {
+                                    v2rayBean.curvePreferences = it.joinToString("\n")
+                                }
                                 tls.getObject("reality")?.also { reality ->
                                     reality.getBoolean("enabled")?.also { enabled ->
                                         if (enabled) {
@@ -319,6 +322,7 @@ fun parseSingBoxOutbound(outbound: JsonObject): List<AbstractBean> {
                             echQueryName = v2rayBean.echQueryName*/
                             mtlsCertificate = v2rayBean.mtlsCertificate
                             mtlsCertificatePrivateKey = v2rayBean.mtlsCertificatePrivateKey
+                            curvePreferences = v2rayBean.curvePreferences
                         })
                     }
                 }

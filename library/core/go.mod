@@ -78,3 +78,6 @@ replace gvisor.dev/gvisor => gvisor.dev/gvisor v0.0.0-20250429202743-3a608a52255
 
 // https://github.com/HyNetworks/quic-go/pull/11
 replace github.com/apernet/quic-go => github.com/exclavenetwork/apernet-quic-go v0.65.1-0.20261213143716-38a596da71ac
+
+// TLS client session resumption, per-profile curvePreferences, HTTP/3 outbound resilience
+replace github.com/exclavenetwork/exclave-core/v5 => github.com/nosini/exclave-core/v5 v5.50.1-0.20261220204104-39bfcf3477e9

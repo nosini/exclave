@@ -141,6 +141,8 @@ abstract class StandardV2RaySettingsActivity : ProfileSettingsActivity<StandardV
         DataStore.serverMtlsCertificate = mtlsCertificate
         DataStore.serverMtlsCertificatePrivateKey = mtlsCertificatePrivateKey
         DataStore.serverServerNameToVerify = serverNameToVerify
+        DataStore.serverEnableSessionResumption = enableSessionResumption
+        DataStore.serverCurvePreferences = curvePreferences
 
         DataStore.serverRealityPublicKey = realityPublicKey
         DataStore.serverRealityShortId = realityShortId
@@ -253,6 +255,8 @@ abstract class StandardV2RaySettingsActivity : ProfileSettingsActivity<StandardV
         echConfigList = DataStore.serverEchConfigList
         echQueryName = DataStore.serverEchQueryName
         serverNameToVerify = DataStore.serverServerNameToVerify
+        enableSessionResumption = DataStore.serverEnableSessionResumption
+        curvePreferences = DataStore.serverCurvePreferences
 
         realityPublicKey = DataStore.serverRealityPublicKey
         realityShortId = DataStore.serverRealityShortId
@@ -318,6 +322,8 @@ abstract class StandardV2RaySettingsActivity : ProfileSettingsActivity<StandardV
     lateinit var echConfigList: EditTextPreference
     lateinit var echQueryName: EditTextPreference
     lateinit var serverNameToVerify: EditTextPreference
+    lateinit var enableSessionResumption: SwitchPreference
+    lateinit var curvePreferences: EditTextPreference
 
     lateinit var realityPublicKey: EditTextPreference
     lateinit var realityShortId: EditTextPreference
@@ -409,6 +415,8 @@ abstract class StandardV2RaySettingsActivity : ProfileSettingsActivity<StandardV
             true
         }
         serverNameToVerify = findPreference(Key.SERVER_SERVER_NAME_TO_VERIFY)!!
+        enableSessionResumption = findPreference(Key.SERVER_ENABLE_SESSION_RESUMPTION)!!
+        curvePreferences = findPreference(Key.SERVER_CURVE_PREFERENCES)!!
 
         httpConnectUDPCategory = findPreference(Key.SERVER_HTTP_CONNECT_UDP_CATEGORY)!!
         httpConnectUDPCategory.isVisible = bean is HttpBean
@@ -851,6 +859,8 @@ abstract class StandardV2RaySettingsActivity : ProfileSettingsActivity<StandardV
         echConfigList.isVisible = security == "tls"
         echQueryName.isVisible = security == "tls"
         serverNameToVerify.isVisible = security == "tls"
+        enableSessionResumption.isVisible = security == "tls"
+        curvePreferences.isVisible = security == "tls"
         realityDisableX25519Mlkem768.isVisible = security == "reality"
 
         splithttpChromeParrot.isVisible = isSplitHTTP3
