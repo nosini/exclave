@@ -77,4 +77,4 @@ require (
 replace github.com/apernet/quic-go => github.com/exclavenetwork/apernet-quic-go v0.65.1-0.20261213143716-38a596da71ac
 
 // TLS client session resumption, per-profile curvePreferences, HTTP/3 outbound resilience
-replace github.com/exclavenetwork/exclave-core/v5 => github.com/nosini/exclave-core/v5 v5.50.1-0.20261220204104-39bfcf3477e9
+replace github.com/exclavenetwork/exclave-core/v5 => github.com/nosini/exclave-core/v5 v5.50.1-0.20261224115058-c9cd6f826b1b
